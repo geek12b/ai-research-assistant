@@ -28,9 +28,21 @@ def add_chunks(chunks, embeddings):
             "page": chunk["page"]
         })
 
-    collection.add(
+    collection.upsert(
         ids=ids,
         documents=documents,
         embeddings=embeddings.tolist(),
         metadatas=metadatas
+    )
+
+
+def clear_collection():
+    global collection
+
+    client.delete_collection(
+        name="research_papers"
+    )
+
+    collection = client.get_or_create_collection(
+        name="research_papers"
     )

@@ -1,25 +1,57 @@
+from pathlib import Path
+
 from src.pdf_loader import extract_text_from_pdf
 from src.chunker import chunk_pages
 from src.embeddings import create_embeddings
-from src.vector_store import add_chunks
+from src.vector_store import add_chunks, clear_collection
 
 
-pdf_path = "data/papers/paper1.pdf"
+PAPERS_DIR = Path("data/papers")
 
-pages = extract_text_from_pdf(pdf_path)
 
-chunks = chunk_pages(
-    pages,
-    source="paper1.pdf"
-)
+# Start with a clean knowledge base
+clear_collection()
 
-texts = [chunk["text"] for chunk in chunks]
 
-embeddings = create_embeddings(texts)
+pdf_files = sorted(PAPERS_DIR.glob("*.pdf"))
 
-add_chunks(
-    chunks,
-    embeddings
-)
+print(f"Found {len(pdf_files)} PDF files.")
 
-print(f"Stored {len(chunks)} chunks in ChromaDB.")
+
+total_chunks = 0
+
+
+for pdf_path in pdf_files:
+
+    print("\n" + "=" * 80)
+    print(f"Processing: {pdf_path.name}")
+    print("=" * 80)
+
+    pages = extract_text_from_pdf(pdf_path)
+
+    chunks = chunk_pages(
+        pages,
+        source=pdf_path.name
+    )
+
+    texts = [chunk["text"] for chunk in chunks]
+
+    embeddings = create_embeddings(texts)
+
+    add_chunks(
+        chunks,
+        embeddings
+    )
+
+    total_chunks += len(chunks)
+
+    print(f"Pages: {len(pages)}")
+    print(f"Chunks: {len(chunks)}")
+
+
+print("\n" + "=" * 80)
+print("INGESTION COMPLETE")
+print("=" * 80)
+
+print(f"PDFs processed: {len(pdf_files)}")
+print(f"Total chunks stored: {total_chunks}")

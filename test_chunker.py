@@ -11,13 +11,17 @@ chunks = chunk_pages(
     source="paper1.pdf"
 )
 
-print(f"Number of pages: {len(pages)}")
-print(f"Number of chunks: {len(chunks)}")
+print("Total chunks:", len(chunks))
 
 for i, chunk in enumerate(chunks[:5]):
+
     print("\n" + "=" * 80)
-    print(f"CHUNK {i}")
-    print(f"SOURCE: {chunk['source']}")
-    print(f"PAGE: {chunk['page']}")
+    print(f"CHUNK {i + 1}")
     print("=" * 80)
-    print(chunk["text"][:500])
+
+    print("SOURCE:", chunk["source"])
+    print("PAGE:", chunk["page"])
+    print("CHARACTERS:", len(chunk["text"]))
+
+    print("\nTEXT:")
+    print(chunk["text"])

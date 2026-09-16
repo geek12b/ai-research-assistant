@@ -2,7 +2,7 @@ from src.retriever import retrieve
 from src.llm import generate_answer
 
 
-def answer_question(query, n_results=3):
+def answer_question(query, n_results=5):
 
     results = retrieve(
         query,
@@ -20,8 +20,10 @@ def answer_question(query, n_results=3):
         page = metadatas[i]["page"]
 
         context_parts.append(
-            f"[Source: {source}, Page: {page}]\n"
-            f"{document}"
+            f"[SOURCE {i + 1}]\n"
+            f"Paper: {source}\n"
+            f"Page: {page}\n"
+            f"Text: {document}"
         )
 
     context = "\n\n".join(context_parts)
@@ -30,15 +32,21 @@ def answer_question(query, n_results=3):
 You are a scientific research assistant.
 
 Answer the user's question using ONLY the information
-provided in the context below.
+provided in the sources below.
 
-If the context does not contain enough information to
-answer the question, say that the information is not
-available in the provided papers.
+STRICT RULES:
 
-Cite the relevant source and page in your answer.
+1. Do not use outside knowledge.
+2. Do not make claims that are not supported by the sources.
+3. Every important factual claim must have a citation.
+4. Cite sources using this exact format:
+   [SOURCE 1], [SOURCE 2], etc.
+5. If the sources do not contain enough information,
+   explicitly say that the information is not available
+   in the provided papers.
+6. Do not invent citations.
 
-Context:
+Sources:
 {context}
 
 Question:

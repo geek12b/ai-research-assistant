@@ -1,9 +1,9 @@
 from src.retriever import retrieve
 
 
-query = "Why can OCT-A visualize microcapillaries better than fundus images?"
+query = "What are the limitations and challenges of using artificial intelligence for retinal image analysis?"
 
-results = retrieve(query, n_results=3)
+results = retrieve(query, n_results=5)
 
 for i in range(len(results["documents"][0])):
 
