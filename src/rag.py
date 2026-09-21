@@ -20,11 +20,12 @@ def answer_question(query, n_results=5):
         page = metadatas[i]["page"]
 
         context_parts.append(
-            f"[SOURCE {i + 1}]\n"
-            f"Paper: {source}\n"
-            f"Page: {page}\n"
-            f"Text: {document}"
-        )
+	    f"[SOURCE {i + 1}]\n"
+	    f"Source ID: S.{i + 1}\n"
+	    f"Paper: {source}\n"
+	    f"Page: {page}\n"
+	    f"Text: {document}"
+	)
 
     context = "\n\n".join(context_parts)
 
@@ -39,12 +40,14 @@ STRICT RULES:
 1. Do not use outside knowledge.
 2. Do not make claims that are not supported by the sources.
 3. Every important factual claim must have a citation.
-4. Cite sources using this exact format:
-   [SOURCE 1], [SOURCE 2], etc.
-5. If the sources do not contain enough information,
+4. Cite each claim using the paper filename and page number.
+5. Use this exact citation format:
+   [S.1, p.2]
+6. Only cite papers and pages that actually appear in the sources.
+7. Do not invent citations.
+8. If the sources do not contain enough information,
    explicitly say that the information is not available
    in the provided papers.
-6. Do not invent citations.
 
 Sources:
 {context}
