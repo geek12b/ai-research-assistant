@@ -1,5 +1,7 @@
-pymupdf
-sentence-transformers
-chromadb
-streamlit
-requests
+pymupdf==1.28.2
+sentence-transformers==6.0.1
+chromadb==1.5.9
+streamlit==1.63.0
+requests==2.34.2
+torch==2.14.0
+torchvision==0.29.0
